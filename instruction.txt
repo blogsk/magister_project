@@ -1,0 +1,70 @@
+🛠 Крок 1: Встановлення системних утиліт
+
+Відкрий термінал і встанови програми, які твій Python-код викликає через subprocess:
+Bash
+
+sudo apt update
+sudo apt install -y python3-pip python3-venv nmap ansible golang-go curl sshpass
+
+Встановлення сканера Nuclei (через Go):
+
+Оскільки Nuclei потрібен для кроку 2.5 у твоєму коді:
+Bash
+
+go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
+sudo cp ~/go/bin/nuclei /usr/local/bin/
+
+🐍 Крок 2: Налаштування Python-середовища
+
+Зайди в папку проєкту і створи віртуальне оточення, щоб бібліотеки не конфліктували з системою:
+Bash
+
+cd ~/Desktop/magister_project
+
+# 1. Створюємо оточення
+python3 -m venv venv
+
+# 2. Активуємо його
+source venv/bin/activate
+
+# 3. Встановлюємо всі необхідні бібліотеки
+pip install --upgrade pip
+pip install schedule requests flask jira python-telegram-bot shodan
+
+🧠 Крок 3: Налаштування ШІ (Ollama)
+
+Твій файл modules/ai_engine.py звертається до локальної моделі. Її треба встановити окремо:
+
+    Встановити Ollama:
+    Bash
+
+    curl -fsSL https://ollama.com/install.sh | sh
+
+    Завантажити модель (DeepSeek-R1):
+    Bash
+
+    ollama pull deepseek-r1
+
+⚙️ Крок 4: Перевірка конфігурації (Ключі та Токени)
+
+Оскільки файли вже імпортовані, перевір, чи правильно прописані дані в папці modules/:
+
+    bot_handlelr.py: твій Chat ID та Токен бота телеграм
+
+    modules/tg_bot.py: Токен бота та твій Chat ID.
+
+    modules/network_scanner.py: SHODAN API
+
+    modules/jira_manager.py: Пошта посилання та API Token від Jira.
+
+    hosts.ini: Переконайся, що там вказано localhost або IP-адресу цілі для Ansible.
+
+🚀 Крок 5: Створення та запуск "пускового" файлу
+
+Щоб запускати все однією командою
+Bash
+
+chmod +x run.sh
+./run.sh
+
+
